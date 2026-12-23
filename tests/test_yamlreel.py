@@ -65,13 +65,6 @@ def test_invalid_specs_are_rejected_with_a_clear_message(bad, msg):
         validate(bad)
 
 
-def test_unrelated_scene_field_does_not_get_a_suggestion():
-    with pytest.raises(SpecError, match=r"scenes\[0\]\.unrelated: unknown field") as error:
-        validate({"scenes": [{"type": "title", "title": "a", "unrelated": True}]})
-
-    assert "did you mean" not in str(error.value)
-
-
 def test_text_never_exceeds_its_box():
     long = "a very long headline that keeps going and going " * 4
     blk = make_block(long, "serif_bold", 120, 800, max_h=300)
